@@ -1,0 +1,245 @@
+/* ---------------------------------------------------------
+   anderson chen — personal site
+   one stylesheet for every page. edit the variables below
+   to retune the whole site (colors, fonts, width).
+   --------------------------------------------------------- */
+
+:root {
+  --paper:  #fbf9f4;   /* warm off-white background */
+  --ink:    #262319;   /* soft warm black for text */
+  --faint:  #a49d8f;   /* muted captions, dates */
+  --line:   #e6e1d5;   /* hairlines */
+  --accent: #c2551f;   /* persimmon — the signature period */
+  --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --measure: 36rem;    /* column width */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:  #171511;
+    --ink:    #e6e1d4;
+    --faint:  #7d766a;
+    --line:   #2b2822;
+    --accent: #e2733d;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+}
+
+body {
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 5rem;
+  max-width: var(--measure);
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.1875rem;      /* 19px */
+  line-height: 1.75;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* faint paper grain, purely atmospheric */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* ---- header / nav ---- */
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 4.5rem;
+}
+
+.wordmark {
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+nav {
+  display: flex;
+  gap: 1.4rem;
+  font-size: 0.95rem;
+}
+
+nav a {
+  color: var(--faint);
+  text-decoration: none;
+}
+
+nav a:hover { color: var(--ink); }
+
+nav a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--accent);
+}
+
+/* ---- prose ---- */
+
+h1 {
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1.35;
+  margin: 0 0 1.75rem;
+}
+
+h2 {
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-style: italic;
+  margin: 2.75rem 0 0.75rem;
+}
+
+p { margin: 0 0 1.4rem; }
+
+ul {
+  margin: 0 0 1.4rem;
+  padding-left: 1.1rem;
+}
+
+li { margin-bottom: 0.35rem; }
+
+li::marker { color: var(--faint); }
+
+a {
+  color: inherit;
+  text-decoration: underline dotted 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--faint);
+  transition: text-decoration-color 120ms ease, color 120ms ease;
+}
+
+a:hover {
+  text-decoration-style: solid;
+  text-decoration-color: var(--accent);
+}
+
+em { font-style: italic; }
+
+.accent { color: var(--accent); }
+
+.muted {
+  color: var(--faint);
+  font-size: 0.95rem;
+}
+
+/* the little centered ornament between sections */
+.ornament {
+  margin: 3rem 0;
+  border: 0;
+  text-align: center;
+}
+.ornament::after {
+  content: "·";
+  color: var(--accent);
+  font-size: 1.4rem;
+}
+
+/* ---- writing index: dot leaders ---- */
+
+.post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.post-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  margin-bottom: 1.1rem;
+}
+
+.post-list .leader {
+  flex: 1;
+  min-width: 2rem;
+  border-bottom: 1px dotted var(--line);
+  transform: translateY(-0.3em);
+}
+
+.post-list time {
+  color: var(--faint);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---- single post ---- */
+
+.post-date {
+  display: block;
+  color: var(--faint);
+  font-size: 0.9rem;
+  margin-bottom: 2.5rem;
+}
+
+.backlink {
+  font-size: 0.95rem;
+  color: var(--faint);
+  text-decoration: none;
+}
+.backlink:hover { color: var(--ink); }
+
+/* ---- footer ---- */
+
+footer {
+  margin-top: 5.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--faint);
+}
+
+footer a {
+  color: inherit;
+  text-decoration: none;
+}
+footer a:hover { color: var(--ink); }
+
+.social { display: flex; gap: 1.1rem; }
+
+/* ---- gentle entrance ---- */
+
+main > * { animation: rise 0.65s ease both; }
+main > *:nth-child(1) { animation-delay: 0.05s; }
+main > *:nth-child(2) { animation-delay: 0.12s; }
+main > *:nth-child(3) { animation-delay: 0.19s; }
+main > *:nth-child(4) { animation-delay: 0.26s; }
+main > *:nth-child(5) { animation-delay: 0.33s; }
+main > *:nth-child(6) { animation-delay: 0.40s; }
+main > *:nth-child(7) { animation-delay: 0.47s; }
+main > *:nth-child(8) { animation-delay: 0.54s; }
+main > *:nth-child(n+9) { animation-delay: 0.6s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(9px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > * { animation: none; }
+}

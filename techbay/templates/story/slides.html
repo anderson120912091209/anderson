@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>{{TITLE}} — techbay IG carousel</title>
+<link rel="stylesheet" href="../../design/base.css">
+</head>
+<body data-tag="{{TAG}}">
+<!--
+  LAYOUT CATALOG — keep the slides this story needs (6–10), delete the rest, reorder freely.
+  Rules: ../../guides/design.md · Finished reference: ../2026-10-06-ghost-core/slides.html
+  Every 【…】 is a placeholder; render.py fails while any remain.
+  Images: official assets only (assets/official/…, assets/video/…). Crop with style="--pos:X% Y%".
+  Colour rhythm: lime cover → paper / ink alternating → one more lime (data) → photo closer.
+-->
+
+<!-- l-cover · ALWAYS slide 1. h1 ≤ 2 lines × 5–6 full-width chars: say what happened.
+     deck = why it's different, ≤ 2 lines. Photo: launch-film still or product-in-context. -->
+<section class="slide lime l-cover" data-credit="">
+  <div class="top">
+    <p class="eyebrow">【新品・一句新聞點，例如 a16z 領投 1,100 萬美元】</p>
+    <h1>【公司 推出<br>什麼東西】</h1>
+    <p class="deck">【它哪裡不一樣，<br>一句話講完。】</p>
+  </div>
+  <figure class="photo">
+    <img src="assets/video/【frame】.jpg" alt="" style="--pos:50% 50%">
+    <span class="sold">【價格・上市時間・最強的一個數字】</span>
+    <figcaption class="cap">【照片說明：誰、在做什麼】</figcaption>
+  </figure>
+</section>
+
+<!-- l-object · a physical product on transparent background (cut-out PNG/WebP with alpha).
+     Tune --x/--y/--size on .core and --dim-* on .dim until the dimension line hugs the product. -->
+<section class="slide paper l-object" data-credit="影像：【來源】">
+  <div class="copy">
+    <p class="eyebrow">它長這樣</p>
+    <h2>【一句描述<br>外觀】</h2>
+    <p class="body">【怎麼用它：介面、放在哪、跟它怎麼互動。3–4 行。】</p>
+  </div>
+  <figure class="core" style="--x:249px;--y:122px;--size:1100px"><img src="assets/official/【cutout】.webp" alt=""></figure>
+  <div class="dim" style="--dim-x:1006px;--dim-y:252px;--dim-h:858px"><span>【380 MM】</span></div>
+  <dl class="specs">
+    <div class="spec"><dt>【寬】</dt><dd>【72】<small>mm</small></dd></div>
+    <div class="spec"><dt>【深】</dt><dd>【220】<small>mm</small></dd></div>
+    <div class="spec"><dt>【重】</dt><dd>【4.6】<small>kg</small></dd></div>
+    <div class="spec"><dt>【材質】</dt><dd style="font-size:32px">【拉絲不鏽鋼】</dd></div>
+  </dl>
+</section>
+
+<!-- l-list · "what's different" — exactly 3 points, h3 ≤ 12 chars, p ≤ 2 lines. -->
+<section class="slide ink l-list" data-credit="">
+  <div class="copy">
+    <p class="eyebrow">【跟現有的差在哪】</p>
+    <h2>【一句話定位<br>它是什麼】</h2>
+  </div>
+  <ol>
+    <li><span class="n">01</span><div><h3>【差異一】</h3><p>【一到兩行說明。】</p></div></li>
+    <li><span class="n">02</span><div><h3>【差異二】</h3><p>【一到兩行說明。】</p>
+      <!-- optional icon row: <div class="icons"><img src="assets/official/…" alt=""> …</div> --></div></li>
+    <li><span class="n">03</span><div><h3>【差異三】</h3><p>【一到兩行說明。】</p></div></li>
+  </ol>
+</section>
+
+<!-- l-demo · a concrete example told as a reasoning chain (signal → signal → outcome).
+     h2 is ONE line (≤ 13 chars at 70px). Band image is 16:9. -->
+<section class="slide paper l-demo" data-credit="影像：【來源】（示範情境）">
+  <figure class="band"><img src="assets/video/【frame】.jpg" alt=""></figure>
+  <div class="copy">
+    <p class="eyebrow">示範 1／3・【主題】</p>
+    <h2>【一行標題講結果】</h2>
+    <ol class="chain">
+      <li><span>【來源 A】</span>【它看到什麼】</li>
+      <li><span>【來源 B】</span>【它看到什麼】</li>
+      <li><span>【來源 C】</span>【它看到什麼】</li>
+      <li class="out"><span>【結果】</span><div>「【它說了什麼】」<br><em>【接著做了什麼】</em></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- l-chat · a question → answer moment over a full-bleed photo. Headline IS the question;
+     don't repeat it as a bubble. Optional .cctv inset = a UI crop from the film (frames.py --crop). -->
+<section class="slide photo-slide l-chat" data-credit="影像：【來源】（示範情境）">
+  <figure class="bg"><img src="assets/video/【frame】.jpg" alt="" style="--pos:50% 50%"></figure>
+  <div class="shade"></div>
+  <div class="copy">
+    <p class="eyebrow">示範 2／3・【主題】</p>
+    <h2>「【使用者問的<br>那句話】」</h2>
+  </div>
+  <div class="chat">
+    <p class="status">【它正在做什麼…】</p>
+    <figure class="cctv"><img src="assets/video/【ui-crop】.jpg" alt=""></figure>
+    <p class="bubble ai">【它的回答。】</p>
+  </div>
+</section>
+
+<!-- l-steps · something it does on its own, as 3–4 steps. Sticker = the one surprising fact. -->
+<section class="slide paper l-steps" data-credit="影像：【來源】（示範情境）">
+  <figure class="band"><img src="assets/video/【ui-crop】.jpg" alt="" style="--pos:50% 40%"></figure>
+  <p class="sticker">【一個意外的細節<br>兩行內】</p>
+  <div class="copy">
+    <p class="eyebrow">示範 3／3・【主題】</p>
+    <h2>【兩行標題，<br>講它做了什麼】</h2>
+    <ol class="steps">
+      <li>【步驟一】</li>
+      <li>【步驟二】</li>
+      <li>【步驟三】</li>
+      <li>【結果：它最後說／做了什麼】</li>
+    </ol>
+  </div>
+</section>
+
+<!-- l-inside · a wide image (exploded view, architecture diagram, chart) + 4 spec cells. -->
+<section class="slide ink l-inside" data-credit="影像：【來源】">
+  <div class="copy">
+    <p class="eyebrow">【拆開來看】</p>
+    <h2>【兩行標題<br>講裡面是什麼】</h2>
+  </div>
+  <figure class="exploded"><img src="assets/official/【wide-image】.webp" alt=""></figure>
+  <dl>
+    <div><dt>【規格項】</dt><dd>【主值】<small>【補充】</small></dd></div>
+    <div><dt>【規格項】</dt><dd>【主值】<small>【補充】</small></dd></div>
+    <div><dt>【規格項】</dt><dd>【主值】<small>【補充】</small></dd></div>
+    <div><dt>【規格項】</dt><dd>【主值】<small>【補充】</small></dd></div>
+  </dl>
+</section>
+
+<!-- l-price · the money / numbers slide. Bars are optional — only with a real comparison,
+     widths proportional (style="width:NN%"). Quote box = a sourced reaction. -->
+<section class="slide lime l-price" data-credit="資料：【來源】">
+  <div class="copy">
+    <p class="eyebrow">價格</p>
+    <p class="price"><sup>$</sup>【3,499】</p>
+    <p class="sub">【約新台幣 N 萬元・條件・條件】</p>
+  </div>
+  <h3>【一個關於這個數字的問題？】</h3>
+  <div class="bars">
+    <div class="bar"><p class="lbl">【A】<b>【$A】</b></p><div class="track"><div class="fill" style="width:78%"></div></div></div>
+    <div class="bar ghost"><p class="lbl">【B（來源）】<b>【$B】</b></p><div class="track"><div class="fill" style="width:100%"></div></div></div>
+  </div>
+  <div class="reply">
+    <span>【誰 在哪裡 回應】</span>
+    <p>【他說了什麼（轉述，引號只框原話）。】</p>
+  </div>
+  <p class="facts"><span>【事實】</span><i>/</i><span>【事實】</span><i>/</i><span>【事實】</span></p>
+</section>
+
+<!-- l-diagram · explain the key idea with an inline SVG you draw yourself (never a generated image).
+     Text in the SVG ≥ 24px. Reference: ../2026-10-06-openai-math/slides.html slide 3. -->
+<section class="slide paper l-diagram" data-credit="圖解：techbay｜資料：【來源】">
+  <div class="copy">
+    <p class="eyebrow">【看懂最大的那一題】</p>
+    <h2>【兩行標題，<br>問一個讀者會問的問題？】</h2>
+    <p class="body">【兩行背景說明：這是什麼、為什麼重要。】</p>
+  </div>
+  <figure class="fig" style="--fig-top:566px">
+    <svg viewBox="0 0 952 600" xmlns="http://www.w3.org/2000/svg" aria-label="【圖解說明】">
+      <text x="40" y="60" font-size="28" font-weight="700" fill="#101010">【畫出重點：軸、區域、標註】</text>
+    </svg>
+  </figure>
+</section>
+
+<!-- l-evidence · show the primary document itself (paper page, screenshot) + an exact excerpt (code / quote). -->
+<section class="slide ink l-evidence" data-credit="資料：【來源】">
+  <div class="copy">
+    <p class="eyebrow">證據長這樣</p>
+    <h2>【兩行標題<br>講這份文件證明了什麼】</h2>
+  </div>
+  <figure class="doc" style="--doc-y:412px;--doc-h:420px;--doc-crop:-150px"><img src="assets/official/【document-page】.png" alt=""></figure>
+  <div class="code" style="--code-y:884px"><pre><span class="c">-- 【檔案路徑或出處】</span>
+<span class="k">【關鍵字】</span> 【原文摘錄，3–4 行】</pre></div>
+  <p class="note" style="--note-y:1092px">白話：【一句話翻譯上面那段】</p>
+</section>
+
+<!-- l-voices · 3 named reactions, each with a stance tag and a source in data-credit. -->
+<section class="slide paper l-voices" data-credit="資料：【來源】">
+  <div class="copy">
+    <p class="eyebrow">【業界／學界怎麼看】</p>
+    <h2>【兩行標題<br>例：三種反應】</h2>
+  </div>
+  <ol>
+    <li><p class="who">【人名】<small>【職稱】</small><span class="stance">【立場】</span></p>
+      <p><q>【原話翻譯】</q>【轉述補充】</p></li>
+    <li><p class="who">【人名】<small>【職稱】</small><span class="stance">【立場】</span></p>
+      <p>【轉述】</p></li>
+    <li><p class="who">【人名】<small>【職稱】</small><span class="stance">【立場】</span></p>
+      <p>【轉述】</p></li>
+  </ol>
+</section>
+
+<!-- l-questions · skepticism. 3–4 questions, each answered with what is known. Required for every story. -->
+<section class="slide ink l-questions" data-credit="資料：【來源】">
+  <div class="copy">
+    <p class="eyebrow">還要再觀察</p>
+    <h2>還沒有答案的<br>【N】件事</h2>
+  </div>
+  <ol>
+    <li><span class="q">Q1</span><div><h3>【問題？】</h3><p>【目前知道什麼、還不知道什麼。】</p></div></li>
+    <li><span class="q">Q2</span><div><h3>【問題？】</h3><p>【目前知道什麼、還不知道什麼。】</p></div></li>
+    <li><span class="q">Q3</span><div><h3>【問題？】</h3><p>【目前知道什麼、還不知道什麼。】</p></div></li>
+    <li><span class="q">Q4</span><div><h3>【問題？】</h3><p>【目前知道什麼、還不知道什麼。】</p></div></li>
+  </ol>
+</section>
+
+<!-- l-closer · ALWAYS last. A sourced quote (≤ 3 lines) over a wide atmospheric photo + CTA bar. -->
+<section class="slide photo-slide l-closer" data-credit="影像：【來源】｜引述：【來源】">
+  <figure class="bg"><img src="assets/video/【frame】.jpg" alt="" style="--pos:50% 50%"></figure>
+  <div class="shade"></div>
+  <blockquote>
+    <p><span class="mk">「</span>【一句代表這件事的話，<br>最多三行】<span class="mk">」</span></p>
+    <cite>【人名・職稱】</cite>
+  </blockquote>
+  <div class="cta">
+    <p><small>完整深度報導</small>主頁連結看全文 →</p>
+    <img class="tb" data-brand="tb-mark.png" alt="techbay">
+  </div>
+</section>
+
+<script src="../../design/chrome.js"></script>
+</body>
+</html>

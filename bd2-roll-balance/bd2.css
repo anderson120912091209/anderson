@@ -1,0 +1,7 @@
+.iso{--bd-void:#070707;--bd-cut:#1e1e1e;--bd-nut:#262421}
+.iso[data-theme="light"]{--bd-void:#d2d2ce;--bd-cut:#e6e6e2;--bd-nut:#dcd8cf}
+.bd-void{fill:var(--bd-void);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);vector-effect:non-scaling-stroke}
+.bd-cut{fill:var(--bd-cut);stroke:none}
+.bd-nut{fill:var(--bd-nut);stroke:none}
+.bd-stage{touch-action:pan-y;outline:none;cursor:ns-resize}
+.bd-stage:focus-visible{outline:1px solid var(--anatomy-muted);outline-offset:6px}
